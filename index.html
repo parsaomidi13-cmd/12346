@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>برای فائزه 🌻</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, #fff3bd 0%, transparent 28%),
+        radial-gradient(circle at 80% 80%, #e7ddff 0%, transparent 30%),
+        linear-gradient(135deg, #fffaf0, #f5f2ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #30343b;
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(90%, 650px);
+      text-align: center;
+    }
+
+    /* صفحه اول */
+
+    #intro {
+      transition: 0.7s ease;
+    }
+
+    .small-text {
+      color: #777;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 55px;
+      margin: 0 0 10px;
+      color: #30343b;
+    }
+
+    .hint {
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    /* کادو */
+
+    .gift {
+      width: 150px;
+      height: 140px;
+      margin: 0 auto 20px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .gift:hover {
+      transform: translateY(-7px) rotate(-2deg);
+    }
+
+    .box {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      width: 130px;
+      height: 90px;
+      background: #e8a83e;
+      border-radius: 10px;
+    }
+
+    .lid {
+      position: absolute;
+      top: 38px;
+      left: 3px;
+      width: 144px;
+      height: 32px;
+      background: #f1bb59;
+      border-radius: 9px;
+      z-index: 2;
+    }
+
+    .ribbon-vertical {
+      position: absolute;
+      width: 20px;
+      height: 102px;
+      background: #fff0c8;
+      left: 65px;
+      top: 38px;
+      z-index: 3;
+    }
+
+    .ribbon-horizontal {
+      position: absolute;
+      width: 144px;
+      height: 13px;
+      background: #fff0c8;
+      left: 3px;
+      top: 47px;
+      z-index: 4;
+    }
+
+    .bow-left,
+    .bow-right {
+      position: absolute;
+      width: 48px;
+      height: 30px;
+      background: #fff0c8;
+      top: 12px;
+      border-radius: 50%;
+      z-index: 5;
+    }
+
+    .bow-left {
+      left: 28px;
+      transform: rotate(25deg);
+    }
+
+    .bow-right {
+      right: 28px;
+      transform: rotate(-25deg);
+    }
+
+    /* کارت پیام */
+
+    #message {
+      display: none;
+      opacity: 0;
+      transform: translateY(30px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(15px);
+      border-radius: 28px;
+      padding: 45px 40px;
+      box-shadow: 0 25px 70px rgba(50, 40, 20, 0.14);
+      border: 1px solid rgba(255,255,255,0.8);
+      text-align: right;
+    }
+
+    #message.show {
+      display: block;
+      animation: showMessage 0.8s forwards;
+    }
+
+    @keyframes showMessage {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .flower {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .message-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .text {
+      font-size: 17px;
+      line-height: 2.2;
+    }
+
+    .text p {
+      margin-bottom: 22px;
+    }
+
+    .important {
+      background: #fff7df;
+      border-right: 4px solid #e8a83e;
+      padding: 15px 18px;
+      border-radius: 12px;
+    }
+
+    .ending {
+      text-align: center;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+
+    /* کاغذ رنگی */
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+      z-index: 10;
+    }
+
+    @keyframes fall {
+      to {
+        transform:
+          translate3d(var(--x), 110vh, 0)
+          rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      h1 {
+        font-size: 44px;
+      }
+
+      #message {
+        padding: 30px 24px;
+      }
+
+      .text {
+        font-size: 15px;
+        line-height: 2.1;
+      }
+
+      .message-title {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- صفحه اول -->
+
+    <section id="intro">
+
+      <div class="small-text">
+        یه چیز کوچیک برای امروز 🌻
+      </div>
+
+      <h1>فائزه</h1>
+
+      <div class="hint">
+        یه کادو برات آماده شده، بازش کن 🎁
+      </div>
+
+      <div class="gift" onclick="openGift()">
+
+        <div class="bow-left"></div>
+        <div class="bow-right"></div>
+
+        <div class="lid"></div>
+
+        <div class="box"></div>
+
+        <div class="ribbon-vertical"></div>
+        <div class="ribbon-horizontal"></div>
+
+      </div>
+
+      <div class="small-text">
+        برای باز کردن روی کادو کلیک کن
+      </div>
+
+    </section>
+
+
+    <!-- پیام اصلی -->
+
+    <section id="message">
+
+      <div class="flower">
+        🌻
+      </div>
+
+      <div class="message-title">
+        فائزه، تولدت مبارک
+      </div>
+
+      <div class="text">
+
+        <p>
+          امیدوارم امسال برات شروع یک سال خوب و پربار باشه،
+          سالی که هم توی مسیر دانشگاه و درس‌ پیشرفت کنی
+          و هم توی کار به چیزهایی که براشون تلاش می‌کنی
+          نزدیک‌ تر شی.
+        </p>
+
+        <p>
+          خلاصه که امیدوارم وقتی سال بعد به این یک سال نگاه می‌کنی
+          بتونی بگی:
+        </p>
+
+        <p class="important">
+          «این همه سختیی که تحملش کردی ارزششو داشته
+          و به اون نقطه بهره برداری که حرفشو زدیم رسیدی.»
+        </p>
+
+        <p class="ending">
+          خوشحالم که تو این دوره از زندگی باهات آشنا شدم،
+          امیدوارم سال خوبی برات باشه 🎂
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <script>
+
+    function openGift() {
+
+      const intro = document.getElementById("intro");
+      const message = document.getElementById("message");
+
+      intro.style.opacity = "0";
+      intro.style.transform = "translateY(-25px)";
+
+      createConfetti();
+
+      setTimeout(function() {
+
+        intro.style.display = "none";
+
+        message.classList.add("show");
+
+      }, 500);
+
+    }
+
+
+    function createConfetti() {
+
+      const colors = [
+        "#e8a83e",
+        "#d8c7ff",
+        "#f3a6b8",
+        "#9ed7c7",
+        "#f3d56b"
+      ];
+
+      for (let i = 0; i < 45; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.setProperty(
+          "--x",
+          (Math.random() * 250 - 125) + "px"
+        );
+
+        piece.style.animationDuration =
+          (2 + Math.random() * 2.5) + "s";
+
+        piece.style.animationDelay =
+          Math.random() * 0.4 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(function() {
+          piece.remove();
+        }, 5000);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+  </html>
